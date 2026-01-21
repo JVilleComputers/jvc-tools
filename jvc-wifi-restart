@@ -1,0 +1,33 @@
+#!/bin/bash
+echo 'modprobe -r iwlmvm'
+modprobe -r iwlmvm
+echo 'sleep 2'
+sleep 2
+echo 'modprobe -r iwlwifi'
+echo 'sleep 2'
+sleep 2
+echo 'modprobe iwlwifi'
+modprobe iwlwifi
+echo 'sleep 4'
+sleep 4
+echo "Waiting for connection ... "
+
+MAX_WAIT=45
+COUNTER=0
+
+echo "Waiting for WiFi connection (timeout: ${MAX_WAIT}s)..."
+
+while [ $COUNTER -lt $MAX_WAIT ]; do
+    SSID=$(iwgetid -r)
+    if [ -n "$SSID" ]; then
+        echo "Connected to SSID: $SSID"
+        break
+    fi
+    sleep 1
+    COUNTER=$((COUNTER+1))
+done
+
+if [ $COUNTER -eq $MAX_WAIT ]; then
+    echo "Timeout: WiFi connection was not established within ${MAX_WAIT} seconds."
+    exit 1
+fi

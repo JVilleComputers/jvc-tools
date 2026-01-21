@@ -1,0 +1,13 @@
+#!/bin/bash -x
+
+### Ver 0.1
+### Author Jason Pierce - J'Ville Computers
+
+### Changelog
+### v0.1	Initial release
+
+### Default options
+BT_dev_id=2
+sleep_time=2
+
+rfkill block ${BT_dev_id} && sleep ${sleep_time} && rfkill unblock ${BT_dev_id}

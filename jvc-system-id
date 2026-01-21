@@ -1,0 +1,7 @@
+#!/bin/bash
+cat /proc/cmdline
+uname -a
+cat /etc/mx-version
+cat /etc/debian_version
+cat /etc/issue
+
